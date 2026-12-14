@@ -1,4 +1,4 @@
-import CallAPI from "./components/CallAPI";
+import InputValueChange from "./components/InputValueChange";
 
 
 const App = () => {
@@ -20,7 +20,11 @@ const App = () => {
 
       {/* <UseMemoComp/> */}
 
-      <CallAPI/>
+      {/* <CallAPI/> */}
+
+      {/* <FactorCount/> */}
+
+      <InputValueChange/>
     </>
   );
 };
