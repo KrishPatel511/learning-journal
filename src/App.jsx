@@ -1,89 +1,113 @@
-// import './App.css'
-
-import axios from "axios";
-import { useEffect, useState } from "react";
-
-// const App = () => {
-//   // const [count, setCount] = useState(0);
-
-//   return (
-//    <main>
-//         <h2>To Do List</h2>
-//      <div className="todo-container">
-//         <input type="text" placeholder="Enter your task" />
-//         <br/>
-//         <br/>
-//         <button>+</button>
-//      </div>
-
-//    </main>
-//   );
-// };
-
-// export default App;
-
-
+import { useState } from "react";
+import "./App.css";
+import InputContainer from "./components/InputContainer";
+import ToDoContainer from "./components/ToDoContainer";
 
 const App = () => {
+  // const [count, setCount] = useState(0);
 
-  const [users,setUsers] = useState([]);
-const [errors,setErrors] = useState("");
-const [loading,setLoading] = useState(true);
+  const [inputValue,setInputValue] = useState("");
 
-  useEffect(() => {
-           const fetchUsers = async () => {
+  const [todos,setTodos] = useState([]);
 
-               try {
+   function handleInputValue (e) {
+           setInputValue(e.target.value);
+      }
 
-                setLoading(true);
-                setErrors("");
-
-                  const response = await axios.get("https://jsonplaceholder.typicode.com/users");
-                  setUsers(response.data);
-                  
-               }
-               catch (error) {
-                setErrors(error.message);
-                console.log(error.message);
-               }
-               finally {
-                setLoading(false);
-           }
-          }
-          fetchUsers();
-  },[])
+  function handleAddTodo () {
+      if(inputValue !== "") {
+             setTodos([...todos,inputValue]);
+             setInputValue("");     
+      }
+  }
 
 
-  if(errors) return <h2>{errors}</h2>
-  if(loading) return <h2>Loading...</h2>
-  return (
-    <>
-         <h2>Hello Krish</h2>
-<table>
-    <thead>
-          <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
 
-          </tr>
-    </thead>
-
-    <tbody>
-         {users.map((user) => (
-            <tr key={user.id}>
-                <td>{user.id}</td>
-                <td>{user.name}</td>
-                <td>{user.email}</td>
-            </tr>
-         ))}
-    </tbody>
-
-</table>
+     function handleDelTodo (toDoIndx) {
         
-    
-    </>
-  )
-}
+       setTodos((prevTodos) => 
+      
+        prevTodos.filter((prevTodos,indx) => indx !== toDoIndx)
+           
+      )
+        
+     }
 
-export default App
+      
+  console.log(todos);
+  return (
+    <main>
+      <h2>To Do List</h2>
+      <InputContainer inputValue={inputValue} handleInputValue={handleInputValue} handleAddTodo={handleAddTodo}/>
+      <ToDoContainer todos={todos} handleDelTodo={handleDelTodo}/>
+    </main>
+  );
+};
+
+export default App;
+
+//  const App = () => {
+
+//    const [users,setUsers] = useState([]);
+//  const [errors,setErrors] = useState("");
+// const [loading,setLoading] = useState(true);
+
+//   useEffect(() => {
+//            const fetchUsers = async () => {
+
+//                try {
+
+//                 setLoading(true);
+//                 setErrors("");
+
+//                   const response = await axios.get("https://dummyjson.com/recipes");
+//                   setUsers(response.data.recipes);
+
+//                }
+//                catch (error) {
+//                 setErrors(error.message);
+//                 console.log(error.message);
+//                }
+//                finally {
+//                 setLoading(false);
+//            }
+//           }
+//           fetchUsers();
+//   },[])
+
+//   if(errors) return <h2>{errors}</h2>
+//   if(loading) return <h2>Loading...</h2>
+//   return (
+//     <>
+//          <h2>Hello Krish</h2>
+// <table>
+//     <thead>
+//           <tr>
+//                 <th>ID</th>
+//                 <th>Recipe Name</th>
+//                 <th>Prep Time (Minutes)</th>
+//                 <th>Cook Time (Minutes)</th>
+//                 <th>Cuisine</th>
+
+//           </tr>
+//     </thead>
+
+//     <tbody>
+//          {users.map((user) => (
+//             <tr key={user.id}>
+//                 <td>{user.id}</td>
+//                 <td>{user.name}</td>
+//                 <td>{user.prepTimeMinutes}</td>
+//                 <td>{user.cookTimeMinutes}</td>
+//                 <td>{user.cuisine}</td>
+//             </tr>
+//          ))}
+//     </tbody>
+
+// </table>
+
+//     </>
+//   )
+// }
+
+// export default App
