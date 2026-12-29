@@ -5,6 +5,7 @@ import ToDoContainer from "./components/ToDoContainer";
 import DebounceSearch from "./components/DebounceSearch";
 import BounceSearch from "./components/BounceSearch";
 import HookFruitSearch from "./components/HookFruitSearch";
+import NormalSearch from "./components/NormalSearch";
 
 const App = () => {
   // const [count, setCount] = useState(0);
@@ -48,7 +49,9 @@ const App = () => {
 
        {/* <BounceSearch/> */}
 
-       <HookFruitSearch/>
+       {/* <HookFruitSearch/> */}
+
+       <NormalSearch/>
     </main>
   );
 };
