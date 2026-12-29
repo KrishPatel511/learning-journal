@@ -2,6 +2,9 @@ import { useState } from "react";
 import "./App.css";
 import InputContainer from "./components/InputContainer";
 import ToDoContainer from "./components/ToDoContainer";
+import DebounceSearch from "./components/DebounceSearch";
+import BounceSearch from "./components/BounceSearch";
+import HookFruitSearch from "./components/HookFruitSearch";
 
 const App = () => {
   // const [count, setCount] = useState(0);
@@ -40,6 +43,12 @@ const App = () => {
       <h2>To Do List</h2>
       <InputContainer inputValue={inputValue} handleInputValue={handleInputValue} handleAddTodo={handleAddTodo}/>
       <ToDoContainer todos={todos} handleDelTodo={handleDelTodo}/>
+    
+       {/* <DebounceSearch/> */}
+
+       {/* <BounceSearch/> */}
+
+       <HookFruitSearch/>
     </main>
   );
 };
